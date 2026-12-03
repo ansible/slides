@@ -24,6 +24,17 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
 {% seo %}
+    {%- comment -%} Explicit social preview overrides (Slack / OG). New filename busts caches. {%- endcomment -%}
+    <meta property="og:title" content="Slides">
+    <meta property="og:description" content="Red Hat Ansible Slide Finder — browse decks, e-books, customer references, and collateral.">
+    <meta property="og:image" content="{{ '/assets/social/og-image-v1.jpg' | absolute_url }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Slides">
+    <meta name="twitter:description" content="Red Hat Ansible Slide Finder — browse decks, e-books, customer references, and collateral.">
+    <meta name="twitter:image" content="{{ '/assets/social/og-image-v1.jpg' | absolute_url }}">
     <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
     <!--[if lt IE 9]>
