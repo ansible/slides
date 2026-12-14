@@ -64,7 +64,7 @@
 <td>Jumpstart your use of Red Hat Ansible Automation Platform</td><td><span class="collateral-type-pill">Jumpstart automation resource</span></td><td><a target="_blank" href="https://www.redhat.com/en/technologies/management/ansible/top-tasks-to-automate">on redhat.com</a></td><td>N/A, public link</td>
 </tr>
 <tr data-type="Datasheet">
-<td>Red Hat Ansible Lightspeed with IBM watsonx Code Assistant</td><td><span class="collateral-type-pill">Datasheet</span></td><td><a target="_blank" href="https://www.redhat.com/en/resources/ansible-lightspeed-ibm-watsonx-code-assistant-datasheet">on redhat.com</a></td><td><a  target="_blank" href="https://content.redhat.com/content/rhcc/us/en/assets/display.html?id=c8a971ad-98d7-4e6a-9e4c-5cb1406f6094">Content Center</a></td>
+<td>Red Hat Ansible Lightspeed with IBM watsonx Code Assistant</td><td><span class="collateral-type-pill">Datasheet</span></td><td>Coming soon!</td><td><a  target="_blank" href="https://content.redhat.com/content/rhcc/us/en/assets/display.html?id=c8a971ad-98d7-4e6a-9e4c-5cb1406f6094">Content Center</a></td>
 </tr>
 <tr data-type="Checklist">
 <td>6 reasons to move to Red Hat Ansible Automation Platform</td><td><span class="collateral-type-pill">Checklist</span></td><td><a target="_blank" href="https://www.redhat.com/en/resources/6-reasons-to-move-to-aap-checklist">on redhat.com</a></td><td><a  target="_blank" href="https://content.redhat.com/content/rhcc/us/en/assets/display.html?id=777b5148-5b31-49fa-a4fb-7927b3c0ad5e">Content Center</a></td>
