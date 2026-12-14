@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  issues: write
 
 concurrency:
   group: link-check
@@ -34,29 +34,28 @@ jobs:
         continue-on-error: true
         run: python scripts/check_external_links.py --report link-check-report.md
 
-      - name: Prepare PR body
-        id: body
+      - name: Open or update issue
         if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          TITLE='Weekly link check: broken external URLs found'
           {
             echo "## Summary"
             echo "Weekly external link check found broken links."
             echo
-            echo "Review \`link-check-report.md\` and remove or replace dead URLs."
+            echo "Branch protection requires signed commits, so this workflow opens an issue instead of an unsigned bot PR."
+            echo "Please remove or replace the dead URLs in a signed commit."
             echo
             echo "## Report"
             echo
             cat link-check-report.md
-          } > /tmp/pr-body.md
+          } > /tmp/issue-body.md
 
-      - name: Open or update pull request
-        if: steps.check.outcome == 'failure'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          commit-message: "Report broken external links from weekly check"
-          title: "Weekly link check: broken external URLs found"
-          body-path: /tmp/pr-body.md
-          branch: link-check/weekly
-          delete-branch: true
-          add-paths: |
-            link-check-report.md
+          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $TITLE" --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n1)"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/issue-body.md
+            echo "Updated issue #$EXISTING"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/issue-body.md
+          fi
